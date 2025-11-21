@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+    <title>FoodieDelight - Premium Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>FoodieDelight</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Delicious Food</span>
+                    <span class="title-line">Delivered to</span>
+                    <span class="title-line highlight">Your Door</span>
+                </h1>
+                <p class="hero-subtitle">Experience premium cuisine from top restaurants, delivered fresh and fast</p>
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-truck"></i>
+                        <span>Fast Delivery</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-star"></i>
+                        <span>4.9 Rating</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-users"></i>
+                        <span>50K+ Customers</span>
+                    </div>
+                </div>
+                <button class="cta-btn" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">
+                    <span>Order Now</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="floating-food">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop" alt="Pizza" class="food-item food-1">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=400&fit=crop" alt="Burger" class="food-item food-2">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=400&fit=crop" alt="Sushi" class="food-item food-3">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476f?w=400&h=400&fit=crop" alt="Dessert" class="food-item food-4">
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Free Delivery Banner -->
+    <section class="free-delivery-banner">
+        <div class="banner-content">
+            <div class="banner-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="banner-text">
+                <h2>🎉 First Order? Delivery is FREE!</h2>
+                <p>No delivery charges on your first order. Order now and enjoy free delivery to your doorstep!</p>
+            </div>
+            <div class="banner-badge" id="firstOrderBadge">
+                <span>FREE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="menu">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">
+                    <i class="fas fa-th"></i>
+                    <span>All</span>
+                </button>
+                <button class="filter-btn" data-category="pizza">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizza</span>
+                </button>
+                <button class="filter-btn" data-category="burger">
+                    <i class="fas fa-hamburger"></i>
+                    <span>Burgers</span>
+                </button>
+                <button class="filter-btn" data-category="asian">
+                    <i class="fas fa-bowl-rice"></i>
+                    <span>Asian</span>
+                </button>
+                <button class="filter-btn" data-category="dessert">
+                    <i class="fas fa-ice-cream"></i>
+                    <span>Desserts</span>
+                </button>
+                <button class="filter-btn" data-category="drinks">
+                    <i class="fas fa-cocktail"></i>
+                    <span>Drinks</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="menu-grid" id="menuGrid">
+                <!-- Pizza Items -->
+                <div class="menu-item" data-category="pizza" data-name="Margherita Pizza">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Margherita Pizza">
+                        <div class="item-badge">Bestseller</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Margherita Pizza</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Classic Italian pizza with fresh tomatoes, mozzarella, and basil</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">12.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="1" data-name="Margherita Pizza" data-price="12.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-name="Pepperoni Pizza">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=300&fit=crop" alt="Pepperoni Pizza">
+                        <div class="item-badge hot">Hot</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Pepperoni Pizza</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Loaded with pepperoni, mozzarella cheese, and our signature sauce</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">14.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="2" data-name="Pepperoni Pizza" data-price="14.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-name="Veggie Supreme">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=400&h=300&fit=crop" alt="Veggie Pizza">
+                        <div class="item-badge veg">Vegetarian</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Veggie Supreme</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Fresh bell peppers, mushrooms, olives, and onions on a crispy crust</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">13.49</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="3" data-name="Veggie Supreme" data-price="13.49">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burger Items -->
+                <div class="menu-item" data-category="burger" data-name="Classic Cheeseburger">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=300&fit=crop" alt="Cheeseburger">
+                        <div class="item-badge">Popular</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Classic Cheeseburger</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Juicy beef patty with cheddar cheese, lettuce, tomato, and special sauce</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">10.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="4" data-name="Classic Cheeseburger" data-price="10.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="burger" data-name="Spicy Chicken Burger">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Chicken Burger">
+                        <div class="item-badge hot">Spicy</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Spicy Chicken Burger</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Crispy chicken breast with spicy mayo, pickles, and fresh lettuce</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">11.49</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="5" data-name="Spicy Chicken Burger" data-price="11.49">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="burger" data-name="BBQ Bacon Burger">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433f?w=400&h=300&fit=crop" alt="BBQ Burger">
+                        <div class="item-badge">New</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>BBQ Bacon Burger</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Smoky BBQ sauce, crispy bacon, and grilled onions on a premium bun</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">13.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="6" data-name="BBQ Bacon Burger" data-price="13.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asian Items -->
+                <div class="menu-item" data-category="asian" data-name="Sushi Platter">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop" alt="Sushi">
+                        <div class="item-badge">Premium</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Sushi Platter</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Assorted fresh nigiri and maki rolls with wasabi and soy sauce</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">18.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="7" data-name="Sushi Platter" data-price="18.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="asian" data-name="Pad Thai">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=400&h=300&fit=crop" alt="Pad Thai">
+                        <div class="item-badge">Chef's Choice</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Pad Thai</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Stir-fried rice noodles with tamarind, peanuts, and fresh lime</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">13.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="8" data-name="Pad Thai" data-price="13.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="asian" data-name="Chicken Teriyaki">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop" alt="Teriyaki">
+                        <div class="item-badge">Popular</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Chicken Teriyaki</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Grilled chicken glazed with sweet teriyaki sauce, served with rice</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">15.49</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="9" data-name="Chicken Teriyaki" data-price="15.49">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert Items -->
+                <div class="menu-item" data-category="dessert" data-name="Chocolate Lava Cake">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476f?w=400&h=300&fit=crop" alt="Lava Cake">
+                        <div class="item-badge">Sweet</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Chocolate Lava Cake</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Warm chocolate cake with gooey center, served with vanilla ice cream</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">7.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="10" data-name="Chocolate Lava Cake" data-price="7.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="dessert" data-name="Tiramisu">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop" alt="Tiramisu">
+                        <div class="item-badge">Classic</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Tiramisu</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Italian classic with coffee-soaked ladyfingers and mascarpone cream</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">8.49</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="11" data-name="Tiramisu" data-price="8.49">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="dessert" data-name="Strawberry Cheesecake">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=400&h=300&fit=crop" alt="Cheesecake">
+                        <div class="item-badge">Fresh</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Strawberry Cheesecake</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Creamy cheesecake topped with fresh strawberries and glaze</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">9.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="12" data-name="Strawberry Cheesecake" data-price="9.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drink Items -->
+                <div class="menu-item" data-category="drinks" data-name="Fresh Orange Juice">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&h=300&fit=crop" alt="Orange Juice">
+                        <div class="item-badge">Fresh</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Fresh Orange Juice</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="item-description">100% fresh squeezed orange juice, no added sugar</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">4.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="13" data-name="Fresh Orange Juice" data-price="4.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="drinks" data-name="Mango Smoothie">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&h=300&fit=crop" alt="Smoothie">
+                        <div class="item-badge">Refreshing</div>
+                        <button class="quick-view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Mango Smoothie</h3>
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Creamy mango smoothie with yogurt and honey</p>
+                        <div class="item-footer">
+                            <div class="item-price">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">5.99</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-id="14" data-name="Mango Smoothie" data-price="5.99">
+                                <i class="fas fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+                <span>Add items to get started!</span>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="summary-row delivery-row" id="deliveryRow">
+                    <span>
+                        <i class="fas fa-truck"></i>
+                        Delivery Fee
+                    </span>
+                    <span id="deliveryFee">$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <span>Proceed to Checkout</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="food-delivery.js"></script>
+</body>
+</html>
